@@ -23,6 +23,10 @@ TRANSLATABLE_LEAF_TAGS = frozenset(
     }
 )
 
+# 純文字清單：li 本身即為待譯文字，以數字索引收鍵（如 rulePack.rulesStrings.0）。
+# tips 依 2026-12-30 裁示暫不列入。include 引用（<include>Def</include>）非 li，不受影響。
+INDEXED_TEXT_LIST_TAGS = frozenset({"rulesStrings", "stringList"})
+
 
 def _local_tag(elem: ET.Element) -> str:
     tag = elem.tag
@@ -55,6 +59,15 @@ def collect_fields(def_node: ET.Element) -> dict[str, str]:
                 continue
 
             if tag == "li":
+                if (
+                    path_parts
+                    and path_parts[-1] in INDEXED_TEXT_LIST_TAGS
+                    and _is_leaf_element(child)
+                ):
+                    if (child.text or "").strip():
+                        add_path(path_parts + [str(li_index)], child)
+                    li_index += 1
+                    continue
                 siblings = [c for c in container if _local_tag(c) == "li"]
                 seg = for_list_item(child, path_parts, def_type, siblings)
                 if seg is None:
