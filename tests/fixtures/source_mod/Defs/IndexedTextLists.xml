@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RulePackDef>
+    <defName>TestNamer</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->test name [subject]</li>
+        <li>test_prefix->【測試前綴】</li>
+        <li></li>
+        <li>test_ending->收尾句子</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <QuestScriptDef>
+    <defName>TestQuest</defName>
+    <rulesStrings>
+      <li>questName->一紙委託</li>
+      <li>questDescription->前往據點</li>
+    </rulesStrings>
+  </QuestScriptDef>
+
+  <SomeDef>
+    <defName>TestStringListHolder</defName>
+    <stringList>
+      <li>first line</li>
+      <li>second line</li>
+    </stringList>
+  </SomeDef>
+
+  <RulePackDef>
+    <defName>TestIncludeOnly</defName>
+    <rulePack>
+      <include>TestNamer</include>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>TestMixed</defName>
+    <rulePack>
+      <include>TestNamer</include>
+      <rulesStrings>
+        <li>extra_rule->額外規則</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

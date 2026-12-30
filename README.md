@@ -79,7 +79,7 @@ forge fix-src --source-mod "..\原版Mod" --target-mod "..\原版Mod-TC" --lang 
 
 | 類型 | 說明 | 建議 |
 |------|------|------|
-| 清單索引欄位 | `rulesStrings`、`stringList`、`tips` 等帶數字索引的條目多半未匯出 | 對照遊戲報告手動補進 DefInjected |
+| 清單索引欄位 | `rulesStrings`、`stringList` 自 0.8.9 起以數字索引匯出；`tips` 等其他清單仍未匯出 | `tips` 對照遊戲報告手動補進 DefInjected |
 | 未列入白名單的字串欄位 | 如 `GameConditionDef.endMessage` 不在預設可譯欄位表，check／export 會漏 | 對照報告手動補；開發待辦是擴充 `DEFAULT_FIELDS` |
 | 跨模組父 Def | 同一來源內的 `ParentName` 繼承會展開；父 Def 在 RimWorld 本體、DLC 或其他模組時看不到父層欄位 | 對照報告為子 Def 補上繼承來的鍵 |
 | Comp 路徑型別名 | 遊戲常用 `comps.CompInspectString.inspectString`；Forge 可能只產出 `comps.0.inspectString` | 以 TranslationReport 鍵為準，必要時兩種並存 |
@@ -166,7 +166,7 @@ forge fix-src --source-mod "..\SourceMod" --target-mod "..\SourceMod-TC" --lang 
 
 | Kind | What happens | What to do |
 |------|----------------|------------|
-| Indexed list fields | Entries such as `rulesStrings`, `stringList`, and `tips` are often not exported | Add them manually in DefInjected using the game report |
+| Indexed list fields | `rulesStrings` and `stringList` are exported with numeric indices since 0.8.9; other lists such as `tips` are still not exported | Add `tips` entries manually in DefInjected using the game report |
 | Fields outside the whitelist | Fields such as `GameConditionDef.endMessage` are not in the default translatable set, so check / export miss them | Fill from the report; backlog is to extend `DEFAULT_FIELDS` |
 | Cross-mod parent defs | `ParentName` inheritance is resolved within the source mod; parents defined in RimWorld Core, DLCs or other mods are not visible | Add the inherited child keys from the report |
 | Comp path type names | The game often wants `comps.CompInspectString.inspectString`; Forge may only emit `comps.0.inspectString` | Prefer TranslationReport keys; keep both forms if needed |
